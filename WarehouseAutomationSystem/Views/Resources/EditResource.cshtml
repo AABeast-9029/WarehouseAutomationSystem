@@ -1,0 +1,30 @@
+﻿@model Resources
+
+<h2>Редактирование ресурса</h2>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-warning" role="alert">
+        <strong>@TempData["ErrorMessage"]</strong>
+    </div>
+}
+
+<form asp-action="editResource" asp-controller="Resources">
+    <p>
+        <label for="Resource" class="control-label">Выберите ресурс для изменения</label><br />
+        <select id="resourceNameId" name="resourceNameId" asp-items="ViewBag.Resources" class="form-control"><option value="">-- Выберите ресурс --</option></select>
+        <span class="text-danger" data-valmsg-for="Resource" data-valmsg-replace="true" />
+    </p>
+    <p>
+        <label for="NewResourceName" class="control-label">Введите новое наименование ресурса</label><br />
+        <input type="text" id="newResourceName" name="newResourceName" class="form-control" />
+        <span class="text-danger" data-valmsg-for="newResourceName" data-valmsg-replace="true" />
+    </p>
+    <p>
+        <button type="submit" class="btn btn-success">Сохранить изменения</button>
+    </p>
+</form>
+
+<script src="https://ajax.aspnetcdn.com/ajax/jQuery/jquery-3.5.1.min.js"></script>
+<script src="https://ajax.aspnetcdn.com/ajax/jquery.validate/1.17.0/jquery.validate.min.js"></script>
+<script src="https://ajax.aspnetcdn.com/ajax/jquery.validation.unobtrusive/3.2.10/jquery.validate.unobtrusive.min.js"></script>

@@ -1,0 +1,94 @@
+﻿@model IEnumerable<Receipts>
+
+@{
+    var timeZone = TimeZoneInfo.FindSystemTimeZoneById("Russian Standard Time");
+}
+
+<div class="d-flex mb-2">
+    <div class="button-container me-2">
+        <button type="button" class="btn btn-primary" onclick="location.href='@Url.Action("AddReceipt", "Receipts")'">Новое поступление</button>
+    </div>
+    <div class="button-container me-2">
+        <button type="button" class="btn btn-primary disabled" onclick="location.href='@Url.Action("EditReceipt", "Receipts")'">Редактировать поступление</button>
+    </div>
+    <div class="button-container me-2">
+        <button type="button" class="btn btn-primary" onclick="location.href='@Url.Action("DeleteReceipt", "Receipts")'">Удалить поступление</button>
+    </div>
+    <div class="button-container">
+        <button type="submit" class="btn btn-success disabled">Отсоритровать</button>
+    </div>
+</div>
+
+<h1>Список поступлений</h1>
+
+<div class="row mb-2">
+    <div class="col">
+        <label for="startDate" class="control-label">Период</label><br />
+        <div class="d-flex">
+            <input type="date" id="startDate" name="startDate" class="form-control me-2" />
+            <input type="date" id="endDate" name="endDate" class="form-control" />
+        </div>
+    </div>
+    <div class="col">
+        <label for="DocumentNumber" class="control-label">Номер документа</label><br />
+        <select id="documentNumber" asp-items="ViewBag.DocumentsNubmer" class="form-select">
+            <option value="">-- Выберите номер документа --</option>
+        </select>
+    </div>
+    <div class="col">
+        <label for="Resource" class="control-label">Ресурс</label><br />
+        <select id="resources" asp-items="ViewBag.Resources" class="form-select">
+            <option value="">-- Выберите ресурс --</option>
+        </select>
+    </div>
+    <div class="col">
+        <label for="UnitOfMeasure" class="control-label">Единица измерения</label><br />
+        <select id="unitOfMeasure" asp-items="ViewBag.UnitsOfMeasure" class="form-select">
+            <option value="">-- Выберите единицу измерения --</option>
+        </select>
+    </div>
+</div>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Номер документа</th>
+            <th>Дата</th>
+            <th>Ресурс</th>
+            <th>Единица измерения</th>
+            <th>Количество</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model == null || !Model.Any())
+        {
+            <tr>
+                <td>Нет доступных поступлений</td>
+                <td>Нет доступных поступлений</td>
+                <td>Нет доступных поступлений</td>
+                <td>Нет доступных поступлений</td>
+                <td>Нет доступных поступлений</td>
+            </tr>
+        }
+        else
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ReceiptDocument?.receiptNumber</td>
+                    <td>
+                        @if (item.ReceiptDocument?.date != null)
+                        {
+                            var utcDate = DateTime.SpecifyKind(item.ReceiptDocument.date.Value, DateTimeKind.Utc);
+                            var localDate = TimeZoneInfo.ConvertTimeFromUtc(utcDate, timeZone);
+                            @localDate.ToString("dd.MM.yyyy")
+                        }
+                    </td>
+                    <td>@item.Resource?.Name</td>
+                    <td>@item.UnitOfMeasure?.Name</td>
+                    <td>@item.count</td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

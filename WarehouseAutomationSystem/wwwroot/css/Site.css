@@ -1,0 +1,113 @@
+﻿body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar {
+    background-color: #333;
+    color: white;
+    padding: 10px;
+    text-align: center;
+}
+
+    .navbar a {
+        color: white;
+        text-decoration: none;
+        padding: 14px 20px;
+        display: inline-block;
+    }
+
+        .navbar a:hover {
+            background-color: #575757;
+        }
+
+.content {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+table {
+    font-size: 18px;
+    text-align: center;
+    border-collapse: collapse;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+th {
+    font-weight: bold;
+    background-color: #18181a;
+    padding: 15px 35px;
+    color: #fff;
+}
+
+td {
+    font-weight: bold;
+    background-color: dimgray;
+    padding: 15px 35px;
+    color: #fff;
+}
+
+td, th {
+    border-style: solid;
+    border-width: 0 2px 2px 0;
+    border-color: black;
+}
+
+.button-container {
+    text-align: center; /* Центрирование содержимого */
+    padding: 20px;
+    /*border: 2px solid #6200ea;
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);*/
+}
+
+.add-button {
+    background-color: #198754;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 15px 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+    .add-button:hover {
+        background-color: #198754;
+        transform: translateY(-2px);
+    }
+
+    .add-button:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2);
+    }
+
+h1 {
+    text-align: center;
+}
+
+.field-validation-error {
+    color: #b94a48;
+}
+
+input.input-validation-error {
+    border: 1px solid #b94a48;
+}
+
+input.valid {
+    border: 1px solid #16a085;
+}
+
+.validation-summary-errors {
+    color: #b94a48;
+}
